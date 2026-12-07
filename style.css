@@ -28,6 +28,9 @@
 
   --radius-sm: 6px;
   --radius-lg: 18px;
+
+  /* Altezza dell'intestazione fissa (aggiornata nelle media query) */
+  --header-height: 5.75rem;
 }
 
 /* 2. RESET DI BASE E REGOLE GLOBALI */
@@ -39,6 +42,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Le sezioni raggiunte dal menu non finiscono sotto l'intestazione fissa */
+  scroll-padding-top: calc(var(--header-height) + var(--space-sm));
 }
 
 body {
@@ -465,6 +470,10 @@ button:focus-visible {
 
 /* 11. RESPONSIVITÀ */
 @media (max-width: 900px) {
+  :root {
+    --header-height: 8rem; /* il menu va su una seconda riga */
+  }
+
   .hero .container {
     grid-template-columns: 1fr;
   }
@@ -513,6 +522,10 @@ button:focus-visible {
 }
 
 @media (max-width: 560px) {
+  :root {
+    --header-height: 15rem; /* le voci del menu vanno su più righe */
+  }
+
   .stats-grid {
     grid-template-columns: 1fr;
   }
